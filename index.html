@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -443,3 +444,11 @@ entry.target.classList.add("show");
 observer.unobserve(entry.target);
 }
 });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+observer.observe(element);
+});
+</script>
+</body>
+</html>
