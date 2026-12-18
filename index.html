@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Julex Digital Solutions creates modern websites and digital experiences for growing businesses.">
-<title>Julex Digital Solutions | We Build Digital Experiences</title>
+<title>Julex Digital Solutions | Digital Experiences</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(8,8,8,.92);
+  background: rgba(8,8,8,.94);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
@@ -84,7 +84,7 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 25px;
   list-style: none;
 }
 
@@ -110,6 +110,7 @@ nav {
   font-weight: 800;
   transition: .3s;
   border: 1px solid var(--gold);
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -182,7 +183,9 @@ h1, h2 {
   margin-bottom: 24px;
 }
 
-.hero h1 span {
+.hero h1 span,
+.section-heading h2 span,
+.cta h2 span {
   color: var(--gold);
 }
 
@@ -227,7 +230,7 @@ h1, h2 {
   padding: 9px;
   position: relative;
   z-index: 2;
-  transform: rotateY(-10deg) rotateX(3deg);
+  transform: rotateY(-10deg);
   animation: float 5s ease-in-out infinite;
   box-shadow: 0 30px 80px #000;
 }
@@ -339,10 +342,6 @@ h1, h2 {
 .section-heading h2 {
   font-size: clamp(34px,5vw,49px);
   margin-bottom: 18px;
-}
-
-.section-heading h2 span {
-  color: var(--gold);
 }
 
 .section-heading p {
@@ -488,6 +487,79 @@ h1, h2 {
   width: fit-content;
 }
 
+/* PRICING SECTION */
+
+.pricing {
+  background: #0d0d0d;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.price-card {
+  background: #141414;
+  border: 1px solid #292929;
+  padding: 35px 27px;
+  transition: .35s;
+  position: relative;
+}
+
+.price-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--gold);
+}
+
+.price-card.featured {
+  border-color: var(--gold);
+  background: #19150f;
+}
+
+.price-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.price-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 65px;
+}
+
+.price-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.price-card ul {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.price-card li {
+  color: #ccc;
+  font-size: 13px;
+  padding: 11px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.price-card li::before {
+  content: "✓";
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.price-card .btn {
+  width: 100%;
+}
+
+/* CALL TO ACTION */
+
 .cta {
   padding: 90px 20px;
   text-align: center;
@@ -501,10 +573,6 @@ h1, h2 {
 .cta h2 {
   font-size: clamp(35px,5vw,55px);
   margin-bottom: 18px;
-}
-
-.cta h2 span {
-  color: var(--gold);
 }
 
 .cta p {
@@ -572,7 +640,9 @@ footer {
 }
 
 @media(max-width:850px) {
-  .hero-grid,.about-grid,.contact-grid {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
@@ -584,7 +654,8 @@ footer {
     height: 350px;
   }
 
-  .service-grid {
+  .service-grid,
+  .pricing-grid {
     grid-template-columns: repeat(2,1fr);
   }
 
@@ -615,7 +686,9 @@ footer {
 }
 
 @media(max-width:550px) {
-  .service-grid,.portfolio-grid {
+  .service-grid,
+  .portfolio-grid,
+  .pricing-grid {
     grid-template-columns: 1fr;
   }
 
@@ -663,6 +736,7 @@ footer {
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#pricing">Pricing</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -672,8 +746,12 @@ footer {
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
   <div class="container hero-grid">
+
     <div class="reveal">
       <div class="eyebrow">Julex Digital Solutions</div>
 
@@ -699,10 +777,12 @@ footer {
             <span>JULEX DIGITAL</span>
             <span>CREATIVE STUDIO</span>
           </div>
+
           <h3>Ideas Into Digital Reality.</h3>
           <p>Modern design. Powerful experiences.</p>
           <div class="screen-line"></div>
         </div>
+
         <div class="laptop-base"></div>
       </div>
 
@@ -716,17 +796,22 @@ footer {
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section class="section" id="about">
   <div class="container about-grid">
+
     <div class="about-art reveal">
       <strong>JDS.</strong>
     </div>
 
     <div class="about-copy reveal">
       <div class="eyebrow">Who We Are</div>
+
       <div class="section-heading">
         <h2>Building the <span>Future</span> of Digital.</h2>
       </div>
@@ -743,11 +828,15 @@ footer {
 
       <a href="#contact" class="btn">Work With Us</a>
     </div>
+
   </div>
 </section>
 
+<!-- SERVICES -->
+
 <section class="section services" id="services">
   <div class="container">
+
     <div class="section-heading reveal">
       <div class="eyebrow">What We Do</div>
       <h2>Our <span>Services</span></h2>
@@ -755,6 +844,7 @@ footer {
     </div>
 
     <div class="service-grid">
+
       <article class="service-card reveal">
         <div class="service-number">01 / DESIGN</div>
         <h3>Website Design</h3>
@@ -790,12 +880,16 @@ footer {
         <h3>Website Maintenance</h3>
         <p>Website updates and improvements to help keep your online presence current.</p>
       </article>
+
     </div>
   </div>
 </section>
 
+<!-- PORTFOLIO -->
+
 <section class="section" id="portfolio">
   <div class="container">
+
     <div class="section-heading reveal">
       <div class="eyebrow">Selected Concepts</div>
       <h2>Creative <span>Portfolio</span></h2>
@@ -803,6 +897,7 @@ footer {
     </div>
 
     <div class="portfolio-grid">
+
       <article class="project reveal">
         <div class="project-content">
           <small>01 / FASHION CONCEPT</small>
@@ -838,29 +933,118 @@ footer {
           <span class="project-tag">Business Website</span>
         </div>
       </article>
+
     </div>
   </div>
 </section>
 
+<!-- PRICING -->
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">Investment</div>
+      <h2>Choose Your <span>Package</span></h2>
+      <p>Flexible website solutions for businesses at different stages of growth.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-label">01 / STARTER</div>
+        <h3>Starter Website</h3>
+
+        <p class="price-description">
+          Perfect for individuals and small businesses establishing an online presence.
+        </p>
+
+        <ul>
+          <li>One-page website</li>
+          <li>Mobile responsive design</li>
+          <li>About and services sections</li>
+          <li>Contact links</li>
+          <li>Basic animations</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="price-label">02 / PROFESSIONAL</div>
+        <h3>Business Website</h3>
+
+        <p class="price-description">
+          For growing businesses that need a stronger professional presence.
+        </p>
+
+        <ul>
+          <li>Multi-section website</li>
+          <li>Custom modern design</li>
+          <li>Mobile responsive layout</li>
+          <li>Portfolio or gallery</li>
+          <li>Contact integration</li>
+          <li>Smooth animations</li>
+        </ul>
+
+        <a href="#contact" class="btn">Get a Quote</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-label">03 / PREMIUM</div>
+        <h3>Premium Website</h3>
+
+        <p class="price-description">
+          For brands that need a more advanced and customised experience.
+        </p>
+
+        <ul>
+          <li>Custom website design</li>
+          <li>Advanced animations</li>
+          <li>Multiple website pages</li>
+          <li>Advanced layouts</li>
+          <li>Special integrations</li>
+          <li>Priority project support</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
 <section class="cta">
   <div class="container reveal">
+
     <div class="eyebrow">Have an Idea?</div>
+
     <h2>Let's Build Something <span>Great.</span></h2>
+
     <p>
       Your next digital project starts with an idea.
       Let's work together to bring it to life.
     </p>
+
     <a href="#contact" class="btn">Start Your Project</a>
+
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section class="section" id="contact">
   <div class="container contact-grid">
+
     <div class="contact-info reveal">
       <div class="eyebrow">Get In Touch</div>
+
       <div class="section-heading">
         <h2>Let's Talk About Your <span>Project.</span></h2>
       </div>
+
       <p>
         Looking for a website for your business, startup or personal brand?
         We'd be glad to hear about your idea.
@@ -869,26 +1053,40 @@ footer {
 
     <div class="contact-note reveal">
       <h3>Start a Conversation</h3>
+
       <p>
         Contact us directly to discuss your project, requirements
         and the next steps.
       </p>
+
       <a href="https://wa.me/" class="btn" target="_blank" rel="noopener">
         Contact on WhatsApp
       </a>
+
       <p style="margin-top:18px">
-        Note: Add your WhatsApp number to the link before sharing this website.
+        WhatsApp contact details will be updated soon.
       </p>
     </div>
+
   </div>
 </section>
+
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container footer-inner">
+
     <div class="logo">JULEX<span>.</span></div>
-    <p>© <span id="year"></span> Julex Digital Solutions. All rights reserved.</p>
+
+    <p>
+      © <span id="year"></span> Julex Digital Solutions.
+      All rights reserved.
+    </p>
+
     <p>Designed with purpose.</p>
+
   </div>
 </footer>
 
@@ -898,7 +1096,9 @@ const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("active");
-  menuBtn.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+
+  menuBtn.textContent =
+    navLinks.classList.contains("active") ? "×" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
@@ -908,7 +1108,8 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
